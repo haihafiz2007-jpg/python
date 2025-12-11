@@ -1,0 +1,60 @@
+running = "yes"   # NEW FEATURE → controls the loop
+
+while running.lower() == "yes":
+
+    print("welcome to north sussex judo calculator")
+
+    # 1. INPUTS
+    athlete_name = input("Enter Athlete Name: ")
+    plan = input("Enter Training Plan (Beginner/Intermediate/Elite): ")
+
+    if plan == "Beginner" or plan == "Intermediate" or plan == "Elite":
+        current_weight = float(input("Enter Current Weight (kg): "))
+        comp_weight_cat = float(input("Enter Competition Weight Category Limit (kg): "))
+        num_competitions = int(input("Enter number of competitions this month: "))
+        private_hours = int(input("Enter hours of private coaching: "))
+
+        if private_hours <= 5:
+            # 2. CALCULATE TRAINING COST (Monthly = Weekly * 4)
+            training_cost = 0
+            if plan == "Beginner":
+                training_cost = 25.00 * 4
+            elif plan == "Intermediate":
+                training_cost = 30.00 * 4
+            elif plan == "Elite":
+                training_cost = 35.00 * 4
+
+            # 3. CALCULATE COMPETITION COST
+            comp_cost = 0
+            if plan == "Intermediate" or plan == "Elite":
+                comp_cost = num_competitions * 22.00
+
+            # 4. PRIVATE COACHING COST
+            coaching_cost = private_hours * 9.50
+
+            # 5. TOTAL
+            total_cost = training_cost + comp_cost + coaching_cost
+
+            # 6. OUTPUTS
+            print("\n--- BILLING SUMMARY FOR " + athlete_name + " ---")
+            print("Training Plan Cost: £" + str(training_cost))
+            print("Competition Cost: £" + str(comp_cost))
+            print("Private Coaching Cost: £" + str(coaching_cost))
+            print("TOTAL MONTHLY COST: £" + str(total_cost))
+
+            # 7. WEIGHT COMPARISON
+            diff = current_weight - comp_weight_cat
+            if diff > 0:
+                print("Weight Status: Over weight limit by " + str(diff) + "kg")
+            else:
+                print("Weight Status: Within category limit.")
+
+        else:
+            print("private hours: Incorrect input.")
+
+    else:
+        print("enter valid plan")
+# NEW FEATURE → Ask user if they want to run the calculator again
+    running = input("\nDo you want to run the calculator again? (yes/no): ")
+
+print("Thank you for using the Judo Calculator!")
